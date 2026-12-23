@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>オトハネ｜音で せかいが そだつ リズムゲーム</title>
+<meta name="description" content="曲に合わせて道や町が生える世界を、キツネが走る3Dリズムゲーム。指1本、着地に合わせてタップ。うまくいくほど世界が豪華になります。">
+<meta name="claude:search" content="曲に合わせて道や建物が生える世界をキツネが走る3Dリズムゲーム。着地に合わせてタップすると楽器が増え、世界が豪華になる。全3曲、やさしい・ノリノリの2段階。スマホの指1本で遊べる。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14245a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="オトハネ"><meta property="og:description" content="音で せかいが そだつ、3Dリズムゲーム"><meta property="og:image" content="https://sorafjah.github.io/beat/assets/ogp.jpg">
+<link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png"><link rel="stylesheet" href="style.css"></head>
+<body data-mode="load">
+<svg width="0" height="0" style="position:absolute"><symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8c.6 0 1 .3 1.3.9l2.5 5.3 5.8.8c1.2.2 1.7 1.6.8 2.500l-4.200 4 1 5.700c.2 1.200-1 2.100-2.100 1.500L12 19.800l-5.100 2.700c-1.100.6-2.300-.3-2.100-1.500l1-5.700-4.200-4c-.9-.9-.4-2.300.8-2.500l5.800-.8 2.500-5.300c.3-.6.7-.9 1.300-.9z"/></symbol></svg>
+<canvas id="c"></canvas>
+<div id="load"><i></i><p>せかいを よびだしています</p></div>
+<div id="touch"></div>
+<div class="hud"><div id="pb"><div id="bar"></div></div><button id="pz" aria-label="とめる"><svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button><div id="cb"></div>
+<div id="hint"><svg viewBox="0 0 80 96"><circle class="r" cx="34" cy="26" r="20"/><path d="M34 14c4.500 0 7.500 3 7.500 7.500V48l19 5.500c5 1.500 8 5.500 7.300 10.500L65 82c-.8 6-5 10-11 10H36c-4 0-7-1.500-9.500-4.500L10 66c-2.500-3.200-2-7 1-9.300 3-2.200 6.700-1.700 9.300 1.200l6.200 7V21.500c0-4.500 3-7.500 7.500-7.500z"/></svg><b id="hT">タップ</b></div></div>
+<section id="title"><header><h1>オトハネ</h1><p>音で せかいが そだつ</p></header>
+<div class="bt"><div class="songs"><button id="s0" style="--c:#ff7d5a"><img src="assets/s1.jpg" alt=""><b>よあけの まち</b><span class="st"></span></button><button id="s1" style="--c:#12a3b8"><img src="assets/s2.jpg" alt=""><b>くじらの うみ</b><span class="st"></span></button><button id="s2" style="--c:#d8352f"><img src="assets/s3.jpg" alt=""><b>ほしまつり</b><span class="st"></span></button></div>
+<div class="seg"><button id="ez">やさしい</button><button id="nm">ノリノリ</button></div>
+<button id="go" class="big"><span>はしる</span></button><p id="err" role="alert"></p>
+<div class="sm"><button id="hw">あそびかた</button><button id="cl">音あわせ</button></div></div></section>
+<section id="how"><div class="card"><div class="pgs">
+<div class="pg"><div class="im"><img src="assets/h1.jpg" alt="キツネが光る台に着地するところ"><svg viewBox="0 0 300 300"><g class="tap"><circle class="rr" cx="226" cy="214" r="26"/><use href="#fg" x="192" y="188" width="70" height="84"/></g></svg></div><h2>着地で タップ</h2><p>光る台に のるしゅんかん、画面の どこでも トン！</p></div>
+<div class="pg"><div class="im"><img src="assets/h2.jpg" alt="長い光の道の上をキツネが飛ぶところ"><svg viewBox="0 0 300 300"><g class="hold"><circle class="rr" cx="226" cy="214" r="26"/><use href="#fg" x="192" y="188" width="70" height="84"/></g></svg></div><h2>長い光は おしっぱなし</h2><p>光が おわるまで、ゆびを はなさない</p></div>
+<div class="pg"><div class="im two"><img src="assets/h3a.jpg" alt="はじめのさみしい町"><img src="assets/h3b.jpg" alt="豪華になった町"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="27" fill="#fff"/><path d="M139 137l15 13-15 13" fill="none" stroke="#1b2a63" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>うまくいくと 豪華に</h2><p>楽器も 景色も ふえていく。しっぱいしても さいごまで はしれます</p></div></div>
+<div id="dots"><i></i><i></i><i></i></div><div class="nv"><button id="hb" aria-label="もどる">もどる</button><button id="hn" class="big">つぎへ</button></div></div></section>
+<svg width="0" height="0" style="position:absolute"><symbol id="fg" viewBox="0 0 80 96"><path d="M34 14c4.500 0 7.500 3 7.500 7.500V48l19 5.500c5 1.500 8 5.500 7.300 10.500L65 82c-.8 6-5 10-11 10H36c-4 0-7-1.500-9.500-4.500L10 66c-2.500-3.200-2-7 1-9.300 3-2.200 6.700-1.700 9.300 1.200l6.200 7V21.500c0-4.500 3-7.500 7.500-7.500z" fill="#fff" stroke="#1b2a63" stroke-width="4" stroke-linejoin="round"/></symbol></svg>
+<section id="cal"><div id="cd"><div id="cr"></div><svg viewBox="0 0 80 96"><use href="#fg"/></svg></div><h2 id="ct">音に あわせて タップ</h2><p id="cs"></p><button id="cx">あとで</button></section>
+<section id="pause"><div class="card"><h2>ひとやすみ</h2><button id="re" class="big">つづける</button><button id="rr">はじめから</button><button id="qt">曲を えらぶ</button></div></section>
+<section id="result"><header><p id="rt"></p><div id="rs"></div></header><div class="card"><p id="msg"></p><div class="nums"><div><small>かがやき</small><b><span id="rp">0</span>%</b></div><div><small>つづいた数</small><b id="rm">0</b></div></div><p id="rn"></p><button id="ag" class="big">もういちど</button><div class="sm"><button id="nx">つぎの曲</button><button id="bk">曲を えらぶ</button></div></div></section>
+<script type="module" src="js/main.js"></script></body></html>
